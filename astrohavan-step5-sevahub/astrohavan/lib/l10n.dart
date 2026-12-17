@@ -44,7 +44,6 @@ const Map<String, List<String>> _text = {
   'already_registered': ['Already registered. Please log in.', 'আগেই রেজিস্টার করা আছে। লগ ইন করুন।', 'पहले से पंजीकृत है। लॉग इन करें।'],
   'invalid_details': ['Check the details', 'তথ্যগুলো ঠিক আছে কি দেখুন', 'जानकारी जाँचें'],
   'bad_request': ['Something went wrong', 'কিছু ভুল হয়েছে', 'कुछ गलत हुआ'],
-  'server_error': ['Something went wrong', 'কিছু ভুল হয়েছে', 'कुछ गलत हुआ'],
   'network': ['Cannot reach the server', 'সার্ভারের সাথে যোগাযোগ হচ্ছে না', 'सर्वर से संपर्क नहीं हो रहा'],
   'retry': ['Retry', 'আবার চেষ্টা করুন', 'दोबारा कोशिश करें'],
   'book': ['Book', 'বুক করুন', 'बुक करें'],
