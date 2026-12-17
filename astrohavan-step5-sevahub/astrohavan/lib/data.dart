@@ -9,4 +9,10 @@ const services = <(String, String)>[
   ('vastu', '⌂'),
   ('tantra', 'ॐ'),
   ('career', '✎'),
+  ('rentcar', '🚗'),
+  ('gardener', '❀'),
+  ('maid', '🧹'),
+  ('electrician', '⚡'),
+  ('plumber', '🔧'),
+  ('painter', '🖌'),
 ];

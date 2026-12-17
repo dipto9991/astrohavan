@@ -125,7 +125,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     spacing: 8,
                     children: [
                       for (final key in const [
-                        'horoscope', 'numerology', 'palmistry', 'vastu', 'tantra'
+                        'horoscope', 'numerology', 'palmistry', 'vastu', 'tantra',
+                        'rentcar', 'gardener', 'maid', 'electrician', 'plumber', 'painter'
                       ])
                         ChoiceChip(
                           label: Text(tr(context, key)),
