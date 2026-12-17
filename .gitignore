@@ -1,0 +1,9 @@
+.env
+node_modules/
+build/
+.dart_tool/
+*.jks
+*.keystore
+key.properties
+android/
+ios/

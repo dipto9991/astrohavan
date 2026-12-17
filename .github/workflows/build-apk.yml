@@ -1,0 +1,31 @@
+name: Build APK
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: astrohavan-step5-sevahub/astrohavan
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: flutter create . --org com.astrohavan --platforms=android
+      - run: sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/>\n    <uses-permission android:name="android.permission.RECORD_AUDIO"/>\n    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>\n    <application|' android/app/src/main/AndroidManifest.xml
+      - run: echo '-keep class org.webrtc.** { *; }' > android/app/proguard-rules.pro
+      - run: flutter pub get
+      - run: flutter analyze --no-fatal-infos --no-fatal-warnings
+      - run: flutter test
+      - run: flutter build apk --release --dart-define=API_URL=${{ vars.API_URL || 'https://sevahub.shotsofcity.com' }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: astrohavan-apk
+          path: astrohavan-step5-sevahub/astrohavan/build/app/outputs/flutter-apk/app-release.apk

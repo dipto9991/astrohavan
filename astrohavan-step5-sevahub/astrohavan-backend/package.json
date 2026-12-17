@@ -1,0 +1,26 @@
+{
+  "name": "astrohavan-backend",
+  "version": "0.1.0",
+  "private": true,
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "db:init": "node src/init-db.js",
+    "test": "node --test --test-concurrency=1"
+  },
+  "dependencies": {
+    "all-the-cities": "^3.1.0",
+    "astronomy-engine": "^2.1.19",
+    "express": "^5.3.0",
+    "mysql2": "^3.26.6",
+    "nodemailer": "^10.6.7",
+    "tz-lookup": "^6.1.25",
+    "ws": "^8.23.2"
+  },
+  "devDependencies": {
+    "smtp-server": "^3.21.12"
+  }
+}
