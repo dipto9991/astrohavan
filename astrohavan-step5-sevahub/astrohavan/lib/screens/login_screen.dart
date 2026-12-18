@@ -56,17 +56,10 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   void _createAccount() {
-    // Only the email needs to be valid to move on to Register; the password
-    // (if any) is entered on the register screen itself, so this must not
-    // reuse the login form's password validation.
-    final email = _email.text.trim();
-    if (!RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$').hasMatch(email)) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(tr(context, 'invalid_email'))));
-      return;
-    }
+    // Email and password are both typed on the register screen itself, so
+    // this must not reuse the login form's validation at all.
     Navigator.of(context).push(MaterialPageRoute(
-      builder: (_) => RegisterScreen(email: email),
+      builder: (_) => const RegisterScreen(),
     ));
   }
 
