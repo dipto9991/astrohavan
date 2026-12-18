@@ -6,11 +6,10 @@ import '../widgets.dart';
 import 'home_screen.dart';
 
 class RegisterScreen extends StatefulWidget {
-  /// Either [signupToken] (email code) or [email] + [password] (test mode).
-  const RegisterScreen({super.key, this.signupToken, this.email, this.password});
+  /// Either [signupToken] (email code) or [email] (test mode, password set below).
+  const RegisterScreen({super.key, this.signupToken, this.email});
   final String? signupToken;
   final String? email;
-  final String? password;
 
   @override
   State<RegisterScreen> createState() => _RegisterScreenState();
@@ -21,7 +20,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
   bool _consultant = false;
   String _speciality = 'horoscope';
   bool _busy = false;
+  final _password = TextEditingController();
   final _values = <String, String>{};
+
+  @override
+  void dispose() {
+    _password.dispose();
+    super.dispose();
+  }
 
   Widget _field(String key, {bool number = false, int? maxLength}) {
     return Padding(
@@ -64,7 +70,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
         await register({...details, 'signupToken': widget.signupToken});
       } else {
         await passwordRegister(
-            {...details, 'email': widget.email, 'password': widget.password});
+            {...details, 'email': widget.email, 'password': _password.text});
       }
       if (!mounted) return;
       if (_consultant) {
@@ -119,6 +125,18 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 const SizedBox(height: 18),
                 _field('name'),
                 _field('mobile', number: true, maxLength: 10),
+                if (widget.signupToken == null)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 14),
+                    child: TextFormField(
+                      controller: _password,
+                      obscureText: true,
+                      decoration: InputDecoration(labelText: tr(context, 'password')),
+                      validator: (v) => (v ?? '').length >= 6 && (v ?? '').length <= 100
+                          ? null
+                          : tr(context, 'weak_password'),
+                    ),
+                  ),
                 if (_consultant) ...[
                   Text(tr(context, 'speciality')),
                   Wrap(
