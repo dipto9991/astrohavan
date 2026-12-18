@@ -6,10 +6,10 @@ import '../widgets.dart';
 import 'home_screen.dart';
 
 class RegisterScreen extends StatefulWidget {
-  /// Either [signupToken] (email code) or [email] (test mode, password set below).
-  const RegisterScreen({super.key, this.signupToken, this.email});
+  /// [signupToken] is set for email-code sign up; otherwise this is
+  /// password/test mode and the user types their email and password here.
+  const RegisterScreen({super.key, this.signupToken});
   final String? signupToken;
-  final String? email;
 
   @override
   State<RegisterScreen> createState() => _RegisterScreenState();
@@ -20,11 +20,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
   bool _consultant = false;
   String _speciality = 'horoscope';
   bool _busy = false;
+  final _email = TextEditingController();
   final _password = TextEditingController();
   final _values = <String, String>{};
 
   @override
   void dispose() {
+    _email.dispose();
     _password.dispose();
     super.dispose();
   }
@@ -69,8 +71,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
       if (widget.signupToken != null) {
         await register({...details, 'signupToken': widget.signupToken});
       } else {
-        await passwordRegister(
-            {...details, 'email': widget.email, 'password': _password.text});
+        await passwordRegister({
+          ...details,
+          'email': _email.text.trim(),
+          'password': _password.text,
+        });
       }
       if (!mounted) return;
       if (_consultant) {
@@ -123,6 +128,20 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   onSelectionChanged: (v) => setState(() => _consultant = v.first),
                 ),
                 const SizedBox(height: 18),
+                if (widget.signupToken == null)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 14),
+                    child: TextFormField(
+                      controller: _email,
+                      keyboardType: TextInputType.emailAddress,
+                      autocorrect: false,
+                      decoration: InputDecoration(labelText: tr(context, 'email')),
+                      validator: (v) => RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$')
+                              .hasMatch((v ?? '').trim())
+                          ? null
+                          : tr(context, 'invalid_email'),
+                    ),
+                  ),
                 _field('name'),
                 _field('mobile', number: true, maxLength: 10),
                 if (widget.signupToken == null)
